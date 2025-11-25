@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Audio Chat</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <div class="container d-flex flex-column justify-content-center align-items-center vh-100">
+
+        <!-- Main Card -->
+        <div class="card glass-card text-center p-5">
+            <h1 class="mb-4 text-white fw-bold">Stranger Talk</h1>
+
+            <!-- Online Count -->
+            <div id="online-count" class="text-white-50 mb-3 small">Online Users: 0</div>
+
+            <!-- Status Indicator -->
+            <div id="status-container" class="mb-4">
+                <span id="status-badge" class="badge rounded-pill bg-secondary px-4 py-2 d-none"></span>
+                <div id="peer-info" class="mt-2 text-white fw-bold d-none">Connected with: <span
+                        id="peer-name">Unknown</span></div>
+            </div>
+
+            <!-- Searching Animation -->
+            <div id="searching-loader" class="d-none mb-4">
+                <div class="ripple-loader">
+                    <div></div>
+                    <div></div>
+                </div>
+                <div class="mt-3 text-white-50 small">Finding a partner...</div>
+            </div>
+
+            <!-- Call Interface (Avatars & Visualizer) -->
+            <div id="call-interface" class="d-none mb-5 w-100">
+                <div class="d-flex justify-content-around align-items-center">
+                    <!-- Local User -->
+                    <div class="user-avatar text-center">
+                        <div class="avatar-circle mb-2 mx-auto d-flex align-items-center justify-content-center"
+                            id="local-avatar-circle">
+                            <span class="initials display-6 fw-bold">ME</span>
+                        </div>
+                        <div class="fw-bold text-white small" id="local-name-display">You</div>
+                    </div>
+
+                    <!-- Remote User -->
+                    <div class="user-avatar text-center">
+                        <div class="avatar-circle mb-2 mx-auto d-flex align-items-center justify-content-center"
+                            id="remote-avatar-circle">
+                            <span class="initials display-6 fw-bold" id="remote-initials">?</span>
+                        </div>
+                        <div class="fw-bold text-white small" id="remote-name-display">Stranger</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="d-grid gap-3 col-8 mx-auto">
+                <input type="text" id="username" class="form-control text-center mb-2" placeholder="Enter your name"
+                    maxlength="15">
+                <button id="start-btn" class="btn btn-primary btn-lg glow-button">Start Call</button>
+
+                <!-- Icon Controls -->
+                <div class="d-flex justify-content-center gap-4 d-none" id="active-controls">
+                    <button id="mute-btn" class="btn btn-secondary btn-icon" title="Mute Mic">
+                        <i class="bi bi-mic-fill"></i>
+                    </button>
+                    <button id="skip-btn" class="btn btn-warning btn-icon" title="Next Call">
+                        <i class="bi bi-skip-forward-fill"></i>
+                    </button>
+                    <button id="stop-btn" class="btn btn-danger btn-icon" title="Exit">
+                        <i class="bi bi-telephone-x-fill"></i>
+                    </button>
+                </div>
+            </div>
+
+            <p class="mt-4 text-white-50 small">Connect with random people instantly.</p>
+        </div>
+
+        <!-- Hidden Audio Element -->
+        <audio id="remote-audio" autoplay></audio>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
