@@ -1,4 +1,4 @@
-# 🎙️ Stranger Talk – Random Audio Chat
+# 🎙️ Talk With Stranger – Random Audio Chat
 
 **Stranger Talk** is a web-based random audio chat application that allows users to connect with strangers around the world and have real-time voice conversations.
 
